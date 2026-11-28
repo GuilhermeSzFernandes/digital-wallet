@@ -1,0 +1,4 @@
+**/bin/
+**/obj/
+infrastructure/
+.git/
