@@ -1,3 +1,4 @@
+![CI](https://github.com/GuilhermeSzFernandes/digital-wallet/actions/workflows/ci.yml/badge.svg)
 ## Business Rules
 - Transferencias com valores <= 0 ou com mais de 2 casas é rejeitada com erro "InvalidAmount"
 - Uma conta não pode transferir para ela mesma dando erro "InvalidRecipient"
