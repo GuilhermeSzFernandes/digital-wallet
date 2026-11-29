@@ -18,10 +18,9 @@ namespace Wallet.Domain.Accounts
 
         public void Credit(decimal amount)
         {
-            if (amount <= 0 || decimal.Round(amount, 2) != amount)
-                throw new InvalidAmountException();
+            AmountRules.EnsureValid(amount);
 
-            if(BlockReason == BlockReason.JudicialInvestigation)
+            if (BlockReason == BlockReason.JudicialInvestigation)
                 throw new AccountUnderInvestigationException();
 
             Balance += amount;
@@ -29,8 +28,7 @@ namespace Wallet.Domain.Accounts
 
         public void Debit(decimal amount)
         {
-            if (amount <= 0 || decimal.Round(amount, 2) != amount)
-                throw new InvalidAmountException();
+            AmountRules.EnsureValid(amount);
 
             if (BlockReason == BlockReason.JudicialInvestigation)
                 throw new AccountUnderInvestigationException();

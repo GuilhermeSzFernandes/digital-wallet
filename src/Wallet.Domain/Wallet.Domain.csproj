@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Ledger\" />
-  </ItemGroup>
+    <InternalsVisibleTo Include="Wallet.UnitTests" />
+  </ItemGroup>   
 
 </Project>
