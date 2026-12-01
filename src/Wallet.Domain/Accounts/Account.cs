@@ -18,26 +18,14 @@ namespace Wallet.Domain.Accounts
 
         public void Credit(decimal amount)
         {
-            AmountRules.EnsureValid(amount);
-
-            if (BlockReason == BlockReason.JudicialInvestigation)
-                throw new AccountUnderInvestigationException();
+            EnsureCanCredit(amount);
 
             Balance += amount;
         }
 
         public void Debit(decimal amount)
         {
-            AmountRules.EnsureValid(amount);
-
-            if (BlockReason == BlockReason.JudicialInvestigation)
-                throw new AccountUnderInvestigationException();
-
-            if (BlockReason != BlockReason.None)
-                throw new AccountBlockedException();
-
-            if (Balance < amount)
-                throw new InsufficientFundsException();
+            EnsureCanDebit(amount);
 
             Balance -= amount;
         }
@@ -59,6 +47,29 @@ namespace Wallet.Domain.Accounts
                 throw new InvalidOperationException("Account is not blocked.");
 
             BlockReason = BlockReason.None;
+        }
+
+        internal void EnsureCanDebit(decimal amount)
+        {
+            AmountRules.EnsureValid(amount);
+
+            if (BlockReason == BlockReason.JudicialInvestigation)
+                throw new AccountUnderInvestigationException();
+
+            if (BlockReason != BlockReason.None)
+                throw new AccountBlockedException();
+
+            if (Balance < amount)
+                throw new InsufficientFundsException();
+        }
+
+        internal void EnsureCanCredit(decimal amount) 
+        {
+            AmountRules.EnsureValid(amount);
+
+            if (BlockReason == BlockReason.JudicialInvestigation)
+                throw new AccountUnderInvestigationException();
+
         }
     }
 }
